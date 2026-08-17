@@ -7,7 +7,6 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "emojis": "node scripts/download-emojis.mjs",
-    "acervo": "node scripts/generate-acervo.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

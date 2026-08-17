@@ -21,8 +21,8 @@ O acervo tem **325 figuras** em português brasileiro. Cada uma tem nome, transc
 
 | Rota           | O que faz                                       |
 | -------------- | ----------------------------------------------- |
-| `/`            | Escolha de fonemas, opções e geração da prancha |
-| `/acervo.html` | Galeria do acervo com filtro por fonema         |
+| `/`       | Escolha de fonemas, opções e geração da prancha |
+| `/acervo` | Galeria do acervo com filtro por fonema         |
 
 
 ## Como rodar
@@ -50,12 +50,13 @@ Abra **[http://localhost:5173](http://localhost:5173)**
 
 ```
 public/     → estáticos (favicon + PNGs das figuras)
-scripts/    → utilitários (baixar emojis, gerar acervo)
+scripts/    → baixar emojis que ainda faltam
 src/
-  components/  → seleção de fonemas e preview da prancha
+  components/  → título, seleção de fonemas, preview e rodapé
+  pages/       → gerador e galeria do acervo
   data/        → fonemas e figuras
   lib/         → sorteio, layout A5 e exportação
-  App.tsx      → tela principal
+  App.tsx      → rotas `/` e `/acervo`
 ```
 
 ## Stack

@@ -1,4 +1,8 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/acervo", "destination": "/index.html" },
+    { "source": "/acervo.html", "destination": "/index.html" }
+  ]
 }
