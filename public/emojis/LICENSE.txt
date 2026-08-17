@@ -1,0 +1,8 @@
+Noto Emoji (Google)
+https://github.com/googlefonts/noto-emoji
+
+As imagens PNG deste diretório são recursos gráficos do Noto Emoji,
+licenciados sob Apache License 2.0:
+http://www.apache.org/licenses/LICENSE-2.0
+
+Copyright 2013 Google LLC
