@@ -12,7 +12,7 @@ Sem login. Só abrir e usar. Pensado principalmente para o celular: monta a pran
 - **Figuras:** PNGs locais em `public/emojis/` (Noto Emoji, Apache 2.0)
 - **Exportação:** canvas A5 horizontal → PNG/JPG no navegador
 
-Você seleciona um ou mais fonemas (oclusivas, fricativas, nasais, laterais e róticos), escolhe se as figuras podem se repetir, informa a quantidade e gera a prancha. O app sorteia palavras do acervo que contenham aquele som e monta um grid no formato A5. Dá para embaralhar e baixar de novo.
+Você seleciona um ou mais fonemas (oclusivas, fricativas, nasais, laterais e róticos), opcionalmente omite sons que não quer na prancha, escolhe se as figuras podem se repetir, informa a quantidade e gera. O app sorteia palavras do acervo que contenham o som-alvo e nenhum dos omitidos, e monta um grid no formato A5. Dá para embaralhar e baixar de novo.
 
 O acervo tem **325 figuras** em português brasileiro. Cada uma tem nome, transcrição e a lista de fonemas da pronúncia.
 
@@ -21,7 +21,7 @@ O acervo tem **325 figuras** em português brasileiro. Cada uma tem nome, transc
 
 | Rota           | O que faz                                       |
 | -------------- | ----------------------------------------------- |
-| `/`       | Escolha de fonemas, opções e geração da prancha |
+| `/`       | Fonemas, omissão, opções e geração da prancha   |
 | `/acervo` | Galeria do acervo com filtro por fonema         |
 
 
@@ -69,4 +69,5 @@ React · TypeScript · Tailwind · Vite · Oxlint · Noto Emoji (PNGs locais)
 - Até 60 figuras por prancha (o tamanho das figuras se adapta ao A5)
 - Sem repetição: usa figuras distintas até acabar o acervo compatível
 - Com repetição: pode repetir para atingir a quantidade
+- Omissão: exclui figuras que tenham qualquer fonema marcado em “Omitir”
 

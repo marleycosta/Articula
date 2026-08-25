@@ -24,6 +24,7 @@ type Props = {
 
 export function Home({ onAcervo }: Props) {
   const [phonemes, setPhonemes] = useState<PhonemeId[]>([])
+  const [omit, setOmit] = useState<PhonemeId[]>([])
   const [quantity, setQuantity] = useState('')
   const [allowRepeat, setAllowRepeat] = useState(false)
   const [figures, setFigures] = useState<Figure[]>([])
@@ -62,11 +63,15 @@ export function Home({ onAcervo }: Props) {
     setErrors({ phonemes: false, quantity: false })
 
     const qty = Math.min(MAX_QUANTITY, Math.floor(rawQty))
-    const next = pickFigures(phonemes, qty, allowRepeat)
+    const next = pickFigures(phonemes, qty, allowRepeat, omit)
     setFigures(next)
     setPulse((value) => value + 1)
     if (next.length === 0) {
-      setNotice('Não há figuras para esses fonemas.')
+      setNotice(
+        omit.length > 0
+          ? 'Não há figuras com esses fonemas sem os omitidos.'
+          : 'Não há figuras para esses fonemas.',
+      )
       return
     }
     if (!allowRepeat && next.length < qty) {
@@ -83,6 +88,7 @@ export function Home({ onAcervo }: Props) {
 
   function resetHome() {
     setPhonemes([])
+    setOmit([])
     setQuantity('')
     setAllowRepeat(false)
     setToast('')
@@ -113,7 +119,7 @@ export function Home({ onAcervo }: Props) {
           <button
             type="button"
             onClick={onAcervo}
-            className="cursor-pointer border-0 bg-transparent p-0 font-medium text-ink underline-offset-2 appearance-none outline-none hover:text-accent hover:underline"
+            className="cursor-pointer border-0 bg-transparent p-0 font-medium text-ink appearance-none outline-none hover:text-accent"
           >
             Ver acervo
           </button>
@@ -122,13 +128,29 @@ export function Home({ onAcervo }: Props) {
 
       <div className="grid gap-5">
         <PhonemePicker
+          title="Fonemas"
+          description="Toque nos fonemas. Pode escolher mais de um."
           selected={phonemes}
           onChange={(next) => {
             setPhonemes(next)
+            setOmit((current) => current.filter((id) => !next.includes(id)))
             clearBoard()
             if (next.length > 0) setErrors((current) => ({ ...current, phonemes: false }))
           }}
           error={errors.phonemes}
+          errorMessage="Selecione ao menos 1 fonema."
+        />
+
+        <PhonemePicker
+          title="Omitir fonemas"
+          titleNote="- opcional"
+          description="Figuras com esses sons não entram na prancha."
+          selected={omit}
+          disabled={phonemes}
+          onChange={(next) => {
+            setOmit(next)
+            clearBoard()
+          }}
         />
 
         <aside

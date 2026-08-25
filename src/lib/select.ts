@@ -13,9 +13,12 @@ export function pickFigures(
   phonemes: PhonemeId[],
   quantity: number,
   allowRepeat: boolean,
+  omit: PhonemeId[] = [],
 ): Figure[] {
-  const pool = FIGURES.filter((figure) =>
-    phonemes.some((phoneme) => figure.fonemas.includes(phoneme)),
+  const pool = FIGURES.filter(
+    (figure) =>
+      phonemes.some((phoneme) => figure.fonemas.includes(phoneme)) &&
+      !omit.some((phoneme) => figure.fonemas.includes(phoneme)),
   )
 
   if (pool.length === 0 || quantity < 1) return []
