@@ -14,6 +14,7 @@ export function pickFigures(
   quantity: number,
   allowRepeat: boolean,
   omit: PhonemeId[] = [],
+  maxRepeat: number = 2,
 ): Figure[] {
   const pool = FIGURES.filter(
     (figure) =>
@@ -28,9 +29,13 @@ export function pickFigures(
     return copy.slice(0, Math.min(quantity, copy.length))
   }
 
-  const picked: Figure[] = []
-  for (let i = 0; i < quantity; i += 1) {
-    picked.push(pool[Math.floor(Math.random() * pool.length)])
+  const expandedPool: Figure[] = []
+  for (const figure of pool) {
+    for (let i = 0; i < maxRepeat; i++) {
+      expandedPool.push(figure)
+    }
   }
-  return picked
+
+  const shuffled = shuffleInPlace(expandedPool)
+  return shuffled.slice(0, Math.min(quantity, shuffled.length))
 }

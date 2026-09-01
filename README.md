@@ -1,6 +1,6 @@
 # Articula
 
-Gerador de pranchas fonológicas: escolha fonemas, defina a quantidade de figuras e baixe a prancha em PNG ou JPG.
+Gerador de pranchas fonológicas: escolha fonemas, defina a quantidade de figuras e baixe a prancha em imagem.
 
 Feito para uso em fonoaudiologia, a busca é pelo **som** (pronúncia), não pela letra. Ex.: `/Z/` pode trazer *casa* (`/kaza/`).
 
@@ -10,7 +10,7 @@ Sem login. Só abrir e usar. Pensado principalmente para o celular: monta a pran
 
 - **Frontend:** React + TypeScript + Tailwind (Vite)
 - **Figuras:** PNGs locais em `public/emojis/` (Noto Emoji, Apache 2.0)
-- **Exportação:** canvas A5 horizontal → PNG/JPG no navegador
+- **Exportação:** canvas A5 horizontal → JPG no navegador
 
 Você seleciona um ou mais fonemas (oclusivas, fricativas, nasais, laterais e róticos), opcionalmente omite sons que não quer na prancha, escolhe se as figuras podem se repetir, informa a quantidade e gera. O app sorteia palavras do acervo que contenham o som-alvo e nenhum dos omitidos, e monta um grid no formato A5. Dá para embaralhar e baixar de novo.
 

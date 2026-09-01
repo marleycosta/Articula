@@ -1,4 +1,5 @@
 import type { Figure } from '../data/figures'
+import { site } from '../data/site'
 import { formatPhonemeList, type PhonemeId } from '../data/phonemes'
 import { A5_HEIGHT, A5_WIDTH, cellPosition, computeLayout } from './layout'
 
@@ -63,9 +64,27 @@ export async function renderBoard(
   return canvas
 }
 
-export function downloadCanvas(canvas: HTMLCanvasElement, filename: string, type: 'png' | 'jpg') {
-  const mime = type === 'png' ? 'image/png' : 'image/jpeg'
-  canvas.toBlob(
+function drawCredit(ctx: CanvasRenderingContext2D, width: number, height: number) {
+  const credit = site.fono.boardCredit
+  const creditMargin = 72
+  ctx.fillStyle = '#7a7168'
+  ctx.font = '400 30px "IBM Plex Sans", sans-serif'
+  ctx.textAlign = 'right'
+  ctx.textBaseline = 'bottom'
+  ctx.fillText(credit, width - creditMargin, height - creditMargin)
+}
+
+export function downloadCanvas(canvas: HTMLCanvasElement, filename: string) {
+  const exportCanvas = document.createElement('canvas')
+  exportCanvas.width = canvas.width
+  exportCanvas.height = canvas.height
+  const exportCtx = exportCanvas.getContext('2d')
+  if (!exportCtx) return
+
+  exportCtx.drawImage(canvas, 0, 0)
+  drawCredit(exportCtx, exportCanvas.width, exportCanvas.height)
+
+  exportCanvas.toBlob(
     (blob) => {
       if (!blob) return
       const url = URL.createObjectURL(blob)
@@ -75,7 +94,7 @@ export function downloadCanvas(canvas: HTMLCanvasElement, filename: string, type
       link.click()
       URL.revokeObjectURL(url)
     },
-    mime,
-    type === 'jpg' ? 0.92 : undefined,
+    'image/jpeg',
+    0.92,
   )
 }

@@ -13,7 +13,7 @@ type BoardLayout = {
 }
 
 const MARGIN = 96
-const TITLE_SPACE = 168
+const TITLE_SPACE = 150
 
 export function computeLayout(count: number): BoardLayout {
   const innerW = A5_WIDTH - MARGIN * 2

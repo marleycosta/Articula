@@ -102,11 +102,11 @@ export function Home({ onAcervo }: Props) {
     setPulse((value) => value + 1)
   }
 
-  async function exportBoard(type: 'png' | 'jpg') {
+  async function exportBoard() {
     if (figures.length === 0) return
     const canvas = await renderBoard(figures, phonemes)
     const stamp = phonemes.join('-').toLowerCase()
-    downloadCanvas(canvas, `articula-${stamp}.${type}`, type)
+    downloadCanvas(canvas, `articula-${stamp}.jpg`)
   }
 
   return (
@@ -246,11 +246,8 @@ export function Home({ onAcervo }: Props) {
             <button type="button" onClick={shuffleBoard} className={actionBtn}>
               Embaralhar
             </button>
-            <button type="button" onClick={() => void exportBoard('png')} className={actionBtn}>
-              Baixar PNG
-            </button>
-            <button type="button" onClick={() => void exportBoard('jpg')} className={actionBtn}>
-              Baixar JPG
+            <button type="button" onClick={() => void exportBoard()} className={actionBtn}>
+              Download da imagem
             </button>
           </div>
         </section>
